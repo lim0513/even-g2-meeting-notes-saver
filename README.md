@@ -14,7 +14,7 @@ What a plugin *can* do is send an HTTP request to another app on the same phone,
 
 ## Using it
 
-1. Install the APK and open the app once. Allow notifications when asked.
+1. Download the APK from the [Releases page](https://github.com/lim0513/even-g2-meeting-notes-saver/releases/latest) and tap it to install. Android asks you to allow installing from this source, because the app is not on Google Play. Then open the app once and allow notifications when asked.
 2. The screen says "Ready to receive files". You don't need to open it again; it starts by itself after a restart.
 3. In Meeting Notes (0.4.18 or later), tap "Export record" or "Export audio". The plugin shows "Saved to your phone: Download/MeetingNotes/…" with the real file name.
 
