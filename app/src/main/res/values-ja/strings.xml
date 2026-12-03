@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_on">ファイルを受け取れます</string>
+    <string name="status_starting">起動中…</string>
+    <string name="status_off">オフになっています</string>
+    <string name="status_error">起動できませんでした: %1$s</string>
+    <string name="switch_label">Meeting Notes からファイルを受け取る</string>
+    <string name="where_title">保存先</string>
+    <string name="open_downloads">ダウンロードを開く</string>
+    <string name="last_title">最後に保存したファイル</string>
+    <string name="last_none">まだありません</string>
+    <string name="refused_fmt">%1$s からのリクエストを拒否しました。</string>
+    <string name="hint">このアプリをもう一度開く必要はありません。Meeting Notes でエクスポートのボタンを押すと、ファイルが Download/MeetingNotes に保存されます。</string>
+    <string name="version_fmt">バージョン %1$s</string>
+
+    <string name="notif_channel">ファイルの受け取り</string>
+    <string name="notif_title">Meeting Notes Saver は待機中です</string>
+    <string name="notif_text">ファイルは Download/MeetingNotes に保存されます</string>
+    <string name="notif_last">保存しました: %1$s</string>
+    <string name="notif_stop">オフにする</string>
+</resources>

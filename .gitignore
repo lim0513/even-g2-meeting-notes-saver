@@ -1,0 +1,9 @@
+.gradle/
+build/
+# 从构建机取回来的正式包
+dist/
+local.properties
+# 签名用的密钥和口令不进仓库
+keystore.properties
+*.jks
+*.keystore

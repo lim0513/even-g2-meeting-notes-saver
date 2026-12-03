@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>saver browser test</title>
+<pre id="out">running…</pre>
+<script>
+// 在 Android 的 Chromium 里验证：从 http://127.0.0.1:<别的端口> 的页面（和 Even App 里的插件同一种来源）
+// 发给伴侣 App 的请求，回应读不读得到。发法和 apps/meeting-notes/src/storage/companion.ts 一致。
+const SAVE = 'http://127.0.0.1:47126/save'
+const PING = 'http://127.0.0.1:47126/ping'
+async function post(label, body, name) {
+  const url = new URL(SAVE); url.searchParams.set('name', name)
+  const t0 = performance.now()
+  try {
+    const r = await fetch(url, { method: 'POST', body })
+    return { label, status: r.status, json: await r.json(), ms: Math.round(performance.now() - t0) }
+  } catch (e) { return { label, error: `${e.name}: ${e.message}`, ms: Math.round(performance.now() - t0) } }
+}
+(async () => {
+  const out = [{ origin: location.origin, ua: navigator.userAgent }]
+  try { const r = await fetch(PING); out.push({ label: 'ping', status: r.status, json: await r.json() }) }
+  catch (e) { out.push({ label: 'ping', error: `${e.name}: ${e.message}` }) }
+  const html = '<!doctype html><meta charset=utf-8><p>브라우저 테스트 ブラウザ 浏览器</p>'
+  out.push(await post('untyped blob html (what the plugin sends)', new Blob([new Blob([html], { type: 'text/html' })]), '브라우저 test-20261202-1000.html'))
+  out.push(await post('untyped blob 3MB ogg', new Blob([new Uint8Array(3_000_000).fill(7)]), 'browser-test-20261202-1000.ogg'))
+  out.push(await post('typed blob (needs preflight)', new Blob([html], { type: 'text/html' }), 'browser-preflight-20261202-1000.html'))
+  out.push(await post('string body (text/plain)', html, 'browser-string-20261202-1000.html'))
+  out.push(await post('refused type', new Blob(['x']), 'x.exe'))
+  document.getElementById('out').textContent = JSON.stringify(out, null, 2)
+  await fetch('/report/browser', { method: 'POST', body: JSON.stringify(out, null, 2) })
+})()
+</script>

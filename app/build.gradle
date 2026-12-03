@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 正式签名：根目录放 keystore.properties（storeFile / storePassword / keyAlias / keyPassword），不进仓库。
+// 没有这个文件时 release 不签名，开发和模拟器上用 debug 包。
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'tech.limeng.meetingnotes.saver'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'tech.limeng.meetingnotes.saver'
+        minSdk 29          // MediaStore.Downloads：Android 10 起不用存储权限就能往 Download 里写自己的文件
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (ksFile.exists()) {
+            release {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        // 正式包默认要跑 lintVital，它要联网下 lint-gradle；构建机的缓存里没有，离线构建会失败
+        checkReleaseBuilds false
+    }
+}

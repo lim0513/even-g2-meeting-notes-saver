@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Meeting Notes Saver</string>
+    <string name="folder" translatable="false">Download/MeetingNotes</string>
+
+    <string name="status_on">Ready to receive files</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_off">Turned off</string>
+    <string name="status_error">Could not start: %1$s</string>
+    <string name="switch_label">Receive files from Meeting Notes</string>
+    <string name="where_title">Where files are saved</string>
+    <string name="open_downloads">Open Downloads</string>
+    <string name="last_title">Last saved file</string>
+    <string name="last_none">Nothing yet</string>
+    <string name="refused_fmt">A request from %1$s was refused.</string>
+    <string name="hint">You don\'t need to open this app again. Tap an export button in Meeting Notes and the file is saved to Download/MeetingNotes.</string>
+    <string name="version_fmt">Version %1$s</string>
+
+    <string name="notif_channel">File receiver</string>
+    <string name="notif_title">Meeting Notes Saver is ready</string>
+    <string name="notif_text">Files are saved to Download/MeetingNotes</string>
+    <string name="notif_last">Saved: %1$s</string>
+    <string name="notif_stop">Turn off</string>
+</resources>
